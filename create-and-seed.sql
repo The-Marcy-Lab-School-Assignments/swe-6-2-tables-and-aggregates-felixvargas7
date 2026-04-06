@@ -33,6 +33,11 @@
 -- Step 1: Create the database
 -- ============================================================
 
+DROP DATABASE IF EXISTS music_library;
+
+CREATE DATABASE music_library;
+
+\c music_library
 
 
 -- ============================================================
@@ -40,7 +45,44 @@
 -- ============================================================
 
 
+DROP TABLE IF EXISTS songs;
+
+CREATE TABLE songs (
+    song_id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
+    artist TEXT NOT NULL,
+    genre TEXT NOT NULL, 
+    year INT NOT NULL,
+    duration_seconds INT NOT NULL,
+    streams INT NOT NULL DEFAULT 0,
+    is_favorited BOOLEAN DEFAULT FALSE,
+    UNIQUE(title, artist)
+);
 
 -- ============================================================
 -- Step 3: Insert seed data (at least 8 rows)
 -- ============================================================
+
+INSERT INTO songs (title, artist, genre, year, duration_seconds)
+VALUES ('il vento d''oro', 'Yugo Kanno', 'Jazz', 2018, 295);
+
+INSERT INTO songs (title, artist, genre, year, duration_seconds)
+VALUES ('Bohemian Rhapsody', 'Queen', 'Rock', 1975, 355);
+
+INSERT INTO songs (title, artist, genre, year, duration_seconds)
+VALUES ('Dirty Deeds Done Dirty Cheap', 'AC/DC', 'Rock', 1976, 232);
+
+INSERT INTO songs (title, artist, genre, year, duration_seconds)
+VALUES ('Walk Like an Egyptian', 'The Bangles', 'Pop Rock', 1986, 204);
+
+INSERT INTO songs (title, artist, genre, year, duration_seconds)
+VALUES ('Freek''n You', 'Jodeci', 'R&B', 1995, 379);
+
+INSERT INTO songs (title, artist, genre, year, duration_seconds)
+VALUES ('Roundabout', 'Yes', 'Progressive Rock', 1971, 509);
+
+INSERT INTO songs (title, artist, genre, year, duration_seconds)
+VALUES ('Call of Silence', 'Sawano Hiroyuki', 'Orchestral', 2017, 178);
+
+INSERT INTO songs (title, artist, genre, year, duration_seconds)
+VALUES ('COFFEE BEAN', 'Travis Scott', 'Hip-Hop', 2018, 209);
